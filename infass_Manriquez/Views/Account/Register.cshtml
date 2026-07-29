@@ -1,0 +1,279 @@
+﻿@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Register</title>
+
+    <link rel="icon" type="image/x-icon" href="~/assets/favicon.ico" />
+
+    <link href="~/css/styles.css" rel="stylesheet" />
+
+</head>
+
+<body class="bg-primary">
+
+    <div class="container vh-100 d-flex justify-content-center align-items-center">
+
+        <div class="card shadow-lg border-0 rounded-4" style="max-width:600px;width:100%;">
+
+            <div class="card-body p-5">
+
+                <div class="text-center">
+
+                    <h2 class="text-uppercase text-secondary fw-bold">
+
+                        Create Account
+
+                    </h2>
+
+                    <div class="divider-custom">
+
+                        <div class="divider-custom-line"></div>
+
+                        <div class="divider-custom-icon">
+
+                            <i class="fas fa-star"></i>
+
+                        </div>
+
+                        <div class="divider-custom-line"></div>
+
+                    </div>
+
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <!-- Note: no "action" attribute, and the button below is type="button",
+                     so this form can never perform a native browser submission/navigation. -->
+                <form id="registerForm">
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="fullname"
+                               name="fullname"
+                               placeholder="Full Name" />
+                        <label>Full Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="email"
+                               type="email"
+                               name="email"
+                               placeholder="Email" />
+                        <label>Email</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="address"
+                               name="address"
+                               placeholder="Address" />
+                        <label>Address</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="username"
+                               name="username"
+                               placeholder="Username" />
+                        <label>Username</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="password"
+                               type="password"
+                               name="password"
+                               placeholder="Password" />
+                        <label>Password</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input class="form-control"
+                               id="confirmPassword"
+                               type="password"
+                               placeholder="Confirm Password" />
+                        <label>Confirm Password</label>
+                    </div>
+
+                    <button type="button" id="registerBtn" class="btn btn-primary btn-xl w-100">
+
+                        <i class="fas fa-user-plus me-2"></i>
+
+                        Register
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-4">
+
+                    Already have an account?
+
+                    <a class="fw-bold">
+
+                        Login
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Registration Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p><strong>Full Name:</strong> <span id="displayFullname"></span></p>
+                    <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+                    <p><strong>Username:</strong> <span id="displayUsername"></span></p>
+                    <p><strong>Password:</strong> <span id="displayPassword"></span></p>
+                    <p><strong>Confirm Password:</strong> <span id="displayConfirmPassword"></span></p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <button type="button"
+                            id="confirmSubmit"
+                            class="btn btn-primary">
+                        Submit
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS is required for the modal to work. If your _Layout normally
+         provides this, you can remove this line — but since Layout = null here,
+         this page has no scripts unless included directly. -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            var registerBtn = document.getElementById("registerBtn");
+            var confirmBtn = document.getElementById("confirmSubmit");
+            var modalEl = document.getElementById("registerModal");
+
+            registerBtn.addEventListener("click", function () {
+
+                var fullname = document.getElementById("fullname").value;
+                var email = document.getElementById("email").value;
+                var address = document.getElementById("address").value;
+                var username = document.getElementById("username").value;
+                var password = document.getElementById("password").value;
+                var confirmPassword = document.getElementById("confirmPassword").value;
+
+                if (fullname == "" || email == "" || address == "" ||
+                    username == "" || password == "" || confirmPassword == "") {
+
+                    alert("Please fill in all fields.");
+                    return;
+                }
+
+                if (password != confirmPassword) {
+                    alert("Passwords do not match.");
+                    return;
+                }
+
+                document.getElementById("displayFullname").textContent = fullname;
+                document.getElementById("displayEmail").textContent = email;
+                document.getElementById("displayUsername").textContent = username;
+                document.getElementById("displayPassword").textContent = password;
+                document.getElementById("displayConfirmPassword").textContent = confirmPassword;
+
+                var modal = new bootstrap.Modal(modalEl);
+                modal.show();
+            });
+
+            confirmBtn.addEventListener("click", function () {
+
+                var fullname = document.getElementById("fullname").value;
+                var email = document.getElementById("email").value;
+                var address = document.getElementById("address").value;
+                var username = document.getElementById("username").value;
+                var password = document.getElementById("password").value;
+
+                $.ajax({
+
+                    url: "/Account/Register",
+
+                    type: "POST",
+
+                    data: {
+                        fullname: fullname,
+                        email: email,
+                        address: address,
+                        username: username,
+                        password: password
+                    },
+
+                    success: function (response) {
+
+                        if (response.success) {
+
+                            alert(response.sql);
+
+                            bootstrap.Modal.getInstance(modalEl).hide();
+
+                            alert(response.message);
+
+                            window.location.href = "/Account/Login";
+
+                        }
+                        else {
+
+                            alert(response.message);
+
+                        }
+
+                    },
+
+                    error: function () {
+
+                        alert("Registration Failed.");
+
+                    }
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

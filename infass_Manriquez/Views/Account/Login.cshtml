@@ -1,0 +1,265 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Login</title>
+
+    <link rel="icon" type="image/x-icon" href="~/assets/favicon.ico" />
+
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" />
+
+    <link href="~/css/styles.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f3d2e 0%, #1b5e3a 45%, #2e7d4f 100%);
+            min-height: 100vh;
+            font-family: 'Lato', sans-serif;
+        }
+
+        #mainNav {
+            background-color: rgba(15, 61, 46, 0.92) !important;
+            backdrop-filter: blur(6px);
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+            .auth-card .card-accent {
+                height: 6px;
+                background: linear-gradient(90deg, #1b5e3a, #43a047, #81c784);
+            }
+
+        .auth-title {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            color: #1b5e3a;
+        }
+
+        .divider-custom-line {
+            width: 40px;
+            height: 2px;
+            background-color: #43a047;
+        }
+
+        .divider-custom-icon {
+            color: #43a047;
+        }
+
+        .form-floating > .form-control {
+            border-radius: 0.75rem;
+            border: 1px solid #cfd8d3;
+        }
+
+            .form-floating > .form-control:focus {
+                border-color: #43a047;
+                box-shadow: 0 0 0 0.2rem rgba(67, 160, 71, 0.2);
+            }
+
+        .btn-brand {
+            background-color: #1b5e3a;
+            border: none;
+            border-radius: 0.75rem;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 0.75rem 1rem;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+            .btn-brand:hover {
+                background-color: #164c30;
+                color: #fff;
+                transform: translateY(-1px);
+            }
+
+        .auth-link {
+            color: #1b5e3a;
+            text-decoration: none;
+        }
+
+            .auth-link:hover {
+                text-decoration: underline;
+            }
+    </style>
+
+</head>
+
+<body>
+    <!-- Navigation-->
+
+    <nav class="navbar navbar-expand-lg navbar-dark text-uppercase fixed-top" id="mainNav">
+
+        <div class="container">
+            <a class="navbar-brand" href="#page-top">Start Bootstrap</a>
+            <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#about">About</a></li>
+                    <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#contact">Contact</a></li>
+                    <li class="nav-item mx-0 mx-lg-1">
+                        <a class="nav-link py-3 px-0 px-lg-3 rounded"
+                           asp-controller="Account"
+                           asp-action="Login">
+                            Login
+                        </a>
+
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container vh-100 d-flex justify-content-center align-items-center">
+
+        <div class="auth-card" style="max-width:500px;width:100%;">
+
+            <div class="card-accent"></div>
+
+            <div class="card-body p-5">
+
+                <div class="text-center">
+
+                    <i class="fas fa-user-circle fa-3x mb-2" style="color:#43a047;"></i>
+
+                    <h2 class="text-uppercase auth-title fw-bold">
+                        Login
+                    </h2>
+
+                    <div class="divider-custom d-flex justify-content-center align-items-center gap-2 mb-3">
+
+                        <div class="divider-custom-line"></div>
+
+                        <div class="divider-custom-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <div class="divider-custom-line"></div>
+
+                    </div>
+
+
+                </div>
+                <div class="text-danger text-center mb-3">
+                    @ViewBag.UsernameError
+                </div>
+
+
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success text-center rounded-3">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                <form asp-action="Login" method="post">
+
+                    <div class="form-floating mb-3">
+
+                        <input type="text"
+                               class="form-control"
+                               name="username"
+                               id="username"
+                               placeholder="username" />
+
+                        <label>Username</label>
+
+                    </div>
+
+                    <div class="form-floating mb-4">
+
+                        <input type="password"
+                               class="form-control"
+                               name="password"
+                               id="password"
+                               placeholder="Password" />
+
+                        <label>Password</label>
+
+                    </div>
+
+                    <button class="btn btn-brand w-100">
+
+                        <i class="fas fa-right-to-bracket me-2"></i>
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-4">
+
+                    <p class="mb-0">
+
+                        Don't have an account?
+
+                        <a asp-controller="Account"
+                           asp-action="Register"
+                           class="fw-bold auth-link">
+                            Register
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <hr class="my-4">
+
+
+                @if (ViewBag.AlreadyLoggedIn == true)
+                {
+                    <div class="text-center">
+
+                        <i class="fas fa-circle-check fa-4x text-success mb-3"></i>
+
+                        <h3>You're already logged in!</h3>
+
+                        <p class="text-muted">
+                            Welcome back,
+                            <strong>@ViewBag.FullName</strong>.
+                        </p>
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="btn btn-brand btn-lg mt-3">
+
+                            <i class="fas fa-house me-2"></i>
+                            Return to Homepage
+
+                        </a>
+
+                    </div>
+
+                    return;
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
